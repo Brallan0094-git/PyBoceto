@@ -1,0 +1,48 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internet: instalar paquetes de PyPI y permitir que tus programas usen la red. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Para que un programa en marcha siga al salir de la app o apagar la pantalla. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <application
+        android:label="@string/app"
+        android:icon="@mipmap/icono"
+        android:theme="@style/Tema"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/copia"
+        android:dataExtractionRules="@xml/copia12">
+        <activity
+            android:name=".ActividadPrincipal"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/x-python" />
+                <data android:mimeType="text/x-script.python" />
+                <data android:mimeType="application/x-python" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <service android:name=".ServicioEjecutor" android:process=":ejecutor" android:exported="false" />
+        <service android:name=".ServicioGuardia" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Ejecuta el programa de Python que el usuario ha puesto en marcha" />
+        </service>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/rutas" />
+        </provider>
+    </application>
+</manifest>

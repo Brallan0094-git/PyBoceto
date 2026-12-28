@@ -1,0 +1,6 @@
+jedi==0.20.2
+parso==0.8.8
+pyflakes==4.1.0
+autopep8==2.4.0
+pycodestyle==2.15.0
+packaging==26.4

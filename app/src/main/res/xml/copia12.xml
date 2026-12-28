@@ -1,0 +1,1 @@
+<data-extraction-rules><cloud-backup><include domain="file" path="proyectos/" /></cloud-backup><device-transfer><include domain="file" path="proyectos/" /></device-transfer></data-extraction-rules>
